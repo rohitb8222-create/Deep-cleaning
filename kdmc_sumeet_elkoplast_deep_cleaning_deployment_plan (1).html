@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KDMC & Sumeet Elkoplast — Deep Cleaning Operational Deployment Plan</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Clean Corporate Light Executive Styling */
+    body {
+      background-color: #f4f7fb;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(30, 64, 175, 0.06) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.05) 0px, transparent 50%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: #10b981;
+      box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(16, 185, 129, 0.12);
+    }
+
+    /* Animated Dashed Road Flow */
+    @keyframes roadDashMove {
+      0% {
+        stroke-dashoffset: 36;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+    .animate-road-dash {
+      stroke-dasharray: 10 8;
+      animation: roadDashMove 1.4s linear infinite;
+    }
+
+    /* Moving Sweeping Truck / Beacon along Route */
+    @keyframes truckDrive {
+      0% {
+        left: 4%;
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        left: 92%;
+        opacity: 0;
+      }
+    }
+    .animate-sweeper-move {
+      animation: truckDrive 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    /* Subtle Entry Fade Up */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Light Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #059669;
+    }
+
+    /* Print Styling for Official Officer Presentation */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/20 selection:text-emerald-900">
+
+  <!-- Top Operational Command Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-xl shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Title & Civic Branding -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="relative flex-shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-900 via-blue-800 to-emerald-700 flex items-center justify-center shadow-md shadow-blue-900/15 border border-blue-700/20">
+            <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+            <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white"></span>
+            </span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                Active Operations Plan
+              </span>
+              <span class="text-xs font-mono font-bold text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                30 NOV – 07 DEC 2026
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              KDMC & SUMEET ELKOPLAST — DEEP CLEANING OPERATIONAL DEPLOYMENT PLAN
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              8-Day Route Execution, Manpower Allocation, Machinery & Officer Roster (Kalyan-Dombivli Municipal Corporation)
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2.5 no-print self-start lg:self-center">
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition-all shadow-sm">
+            <i data-lucide="printer" class="w-4 h-4 text-blue-800"></i>
+            <span>Print / PDF</span>
+          </button>
+          <button onclick="exportCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Top KPI Summary Cards (Overall Plan Overview) -->
+    <section aria-label="Overall Plan Overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1: Total Drives -->
+      <div class="glass-card glass-card-hover rounded-2xl p-5 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-24 h-24 bg-emerald-500/10 rounded-bl-full -mr-4 -mt-4 pointer-events-none"></div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Planned Drives</span>
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+            <i data-lucide="route" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900 font-mono counter" data-target="12">0</span>
+          <span class="text-sm font-bold text-emerald-600">Drives</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1.5 flex items-center gap-1.5">
+          <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-slate-400"></i>
+          Across 8 Consecutive Operational Days
+        </p>
+      </div>
+
+      <!-- KPI 2: Total Road Coverage -->
+      <div class="glass-card glass-card-hover rounded-2xl p-5 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-24 h-24 bg-amber-500/10 rounded-bl-full -mr-4 -mt-4 pointer-events-none"></div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Road Coverage</span>
+          <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900 font-mono counter-decimal" data-target="63.7">0.0</span>
+          <span class="text-sm font-bold text-amber-600">KM</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1.5 flex items-center gap-1.5">
+          <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">BOTH SIDES</span>
+          100% Arterial & Connector Roads
+        </p>
+      </div>
+
+      <!-- KPI 3: Total Manpower Shifts -->
+      <div class="glass-card glass-card-hover rounded-2xl p-5 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-24 h-24 bg-blue-500/10 rounded-bl-full -mr-4 -mt-4 pointer-events-none"></div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Manpower Shifts</span>
+          <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700">
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900 font-mono counter" data-target="1280">0</span>
+          <span class="text-sm font-bold text-blue-700">Shifts</span>
+        </div>
+        <div class="mt-2 flex items-center gap-2 text-xs">
+          <span class="text-emerald-700 font-bold">Sumeet: 900</span>
+          <span class="text-slate-300">|</span>
+          <span class="text-blue-800 font-bold">KDMC: 380</span>
+        </div>
+      </div>
+
+      <!-- KPI 4: Wards & Stations Covered -->
+      <div class="glass-card glass-card-hover rounded-2xl p-5 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-24 h-24 bg-indigo-500/10 rounded-bl-full -mr-4 -mt-4 pointer-events-none"></div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Admin Wards Covered</span>
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700">
+            <i data-lucide="building-2" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800">D</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800">E</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800">F</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800">G</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800">H</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800">I</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800">J</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-2 truncate">
+          Kalyan (E), Dombivli (E) & Dombivli (W)
+        </p>
+      </div>
+    </section>
+
+    <!-- Navigation View Switcher Tabs -->
+    <nav class="glass-card rounded-2xl p-1.5 flex flex-col sm:flex-row gap-1.5 no-print" role="tablist">
+      <button id="tab-btn-daywise" onclick="switchTab('daywise')" role="tab" aria-selected="true"
+        class="tab-btn flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all bg-blue-900 text-white shadow-md shadow-blue-900/20">
+        <i data-lucide="navigation" class="w-4 h-4"></i>
+        <span>Day-Wise Deployment & Animated Route Visualizer</span>
+      </button>
+      <button id="tab-btn-matrix" onclick="switchTab('matrix')" role="tab" aria-selected="false"
+        class="tab-btn flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+        <i data-lucide="table-properties" class="w-4 h-4"></i>
+        <span>Overall Master Schedule & Route Matrix</span>
+      </button>
+      <button id="tab-btn-analytics" onclick="switchTab('analytics')" role="tab" aria-selected="false"
+        class="tab-btn flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        <span>Manpower, Machinery & Tools Analytics</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: DAY-WISE DEPLOYMENT & ANIMATED ROUTE VISUALIZER                -->
+    <!-- ===================================================================== -->
+    <section id="view-daywise" class="space-y-5">
+      <!-- Interactive Date Selector Strip -->
+      <div class="glass-card rounded-2xl p-4 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-600"></i>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Select Operational Date</h2>
+          </div>
+          <span id="selected-day-summary" class="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+            Showing Day 1: 30 Nov 2026 (2 Drives • 11.6 KM)
+          </span>
+        </div>
+        <div id="date-selector-buttons" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Day-Wise Route Cards Container -->
+      <div id="daywise-cards-container" class="grid grid-cols-1 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: OVERALL MASTER SCHEDULE & ROUTE MATRIX                         -->
+    <!-- ===================================================================== -->
+    <section id="view-matrix" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5 text-blue-800"></i>
+              Overall 8-Day Master Operational Matrix
+            </h2>
+            <p class="text-xs text-slate-600 mt-0.5">Filter by Station, Admin Ward, Team (B / C), or Search Road / Officer Name</p>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <div class="relative flex-grow sm:flex-grow-0">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="matrix-search" oninput="renderMatrixTable()" placeholder="Search road, point, officer..."
+                class="w-full sm:w-56 pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-700 focus:bg-white" />
+            </div>
+
+            <select id="matrix-station-filter" onchange="renderMatrixTable()"
+              class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-700 focus:bg-white">
+              <option value="ALL">All Stations</option>
+              <option value="KALYAN (E)">KALYAN (E)</option>
+              <option value="DOMBIVALI (E)">DOMBIVALI (E)</option>
+              <option value="DOMBIVALI (W)">DOMBIVALI (W)</option>
+              <option value="DOMBIVALI">DOMBIVALI</option>
+            </select>
+
+            <select id="matrix-ward-filter" onchange="renderMatrixTable()"
+              class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-700 focus:bg-white">
+              <option value="ALL">All Wards (D–J)</option>
+              <option value="D">Ward D</option>
+              <option value="E">Ward E</option>
+              <option value="F">Ward F</option>
+              <option value="G">Ward G</option>
+              <option value="H">Ward H</option>
+              <option value="I">Ward I</option>
+              <option value="J">Ward J</option>
+            </select>
+
+            <select id="matrix-team-filter" onchange="renderMatrixTable()"
+              class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-700 focus:bg-white">
+              <option value="ALL">All Teams</option>
+              <option value="B">Team B</option>
+              <option value="C">Team C</option>
+              <option value="B, C">Team B, C (Joint)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Master Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-700 border-b border-slate-200">
+                <th class="py-3.5 px-3">SR</th>
+                <th class="py-3.5 px-3">Date / Day</th>
+                <th class="py-3.5 px-3">Station</th>
+                <th class="py-3.5 px-3">Ward</th>
+                <th class="py-3.5 px-3">Road & Route (Start → End)</th>
+                <th class="py-3.5 px-3 text-right">KM</th>
+                <th class="py-3.5 px-3 text-center">Team</th>
+                <th class="py-3.5 px-3 text-center">Manpower (S / K / Tot)</th>
+                <th class="py-3.5 px-3">KDMC & Sumeet Nodal Officers</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-table-body" class="divide-y divide-slate-200 text-xs bg-white">
+              <!-- Populated via JS -->
+            </tbody>
+            <tfoot id="matrix-table-foot" class="bg-slate-100 border-t-2 border-slate-300 font-bold text-xs text-slate-900">
+              <!-- Populated via JS -->
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: MANPOWER, MACHINERY & TOOLS ANALYTICS                          -->
+    <!-- ===================================================================== -->
+    <section id="view-analytics" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Daily Manpower Deployment Chart -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="users-round" class="w-4 h-4 text-emerald-600"></i>
+                Day-Wise Manpower Allocation (Sumeet vs KDMC)
+              </h3>
+              <p class="text-xs text-slate-600">Daily shift strength across all 8 operational dates</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px]">
+              <span class="flex items-center gap-1.5 text-emerald-700 font-bold">
+                <span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span> Sumeet (900)
+              </span>
+              <span class="flex items-center gap-1.5 text-blue-800 font-bold">
+                <span class="w-2.5 h-2.5 rounded-sm bg-blue-700"></span> KDMC (380)
+              </span>
+            </div>
+          </div>
+          <div id="chart-manpower-bars" class="space-y-3.5 mt-4">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Daily Road Coverage (KM) Chart -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="milestone" class="w-4 h-4 text-amber-600"></i>
+                Day-Wise Road Distance Coverage (KM — Both Sides)
+              </h3>
+              <p class="text-xs text-slate-600">Cumulative 63.7 KM deep cleaning target breakdown</p>
+            </div>
+            <span class="text-xs font-mono font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
+              Avg 7.96 KM/Day
+            </span>
+          </div>
+          <div id="chart-km-bars" class="space-y-3.5 mt-4">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Consolidated Machinery & Tools Inventory -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Heavy Machinery & Fleet -->
+        <div class="glass-card rounded-2xl p-5">
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2 mb-1">
+            <i data-lucide="truck" class="w-4 h-4 text-blue-700"></i>
+            Fleet & Heavy Machinery Deployment (Per Drive / 12-Drive Total)
+          </h3>
+          <p class="text-xs text-slate-600 mb-4">Standardized mechanical sweeping & debris lifting fleet deployed per drive</p>
+          <div id="consolidated-machinery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Consolidated Safety PPE & Cleaning Tools -->
+        <div class="glass-card rounded-2xl p-5">
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2 mb-1">
+            <i data-lucide="hard-hat" class="w-4 h-4 text-emerald-600"></i>
+            Total 8-Day Tools & Safety PPE Allocation
+          </h3>
+          <p class="text-xs text-slate-600 mb-4">Aggregated equipment & personal protective gear issued across all 12 drives</p>
+          <div id="consolidated-tools-grid" class="grid grid-cols-3 gap-2.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Executive Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-8 border-t border-slate-200 text-xs text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-2 font-medium">
+      <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+      <span>Kalyan-Dombivli Municipal Corporation (KDMC) & Sumeet Elkoplast Kalyan Pvt. Ltd.</span>
+    </div>
+    <div class="font-mono text-[11px] text-slate-500">
+      EHS Compliance Officer: <span class="text-slate-900 font-bold">SACHIN PANDARKAR</span> • Operational Window: 30 Nov – 07 Dec 2026
+    </div>
+  </footer>
+
+  <!-- Toast Notification Box (No alert() used) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="glass-card border-emerald-400 bg-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-bold text-slate-900">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Embedded Exact Dataset & Interactive Application Logic -->
+  <script>
+    // Complete 12-Record Operational Dataset from dp.xlsx
+    const DEPLOYMENT_DATA = [
+      {
+        sr: 1,
+        date: "30 Nov 2026",
+        shortDate: "30 Nov",
+        day: "Mon",
+        station: "KALYAN (E)",
+        ward: "D, J",
+        road: "PUNA LINK ROAD",
+        startPoint: "SUCAHK NAKA",
+        endPoint: "SHREERAM TALKIES",
+        side: "BOTH SIDE",
+        km: 8.0,
+        team: "B",
+        manpower: { sumeet: 60, kdmc: 20, total: 80 },
+        tools: { broom: 40, favda: 10, reflector: 80, brush: 20, gloves: 80, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "BHUSHAN SURYAVVANSHI",
+          sup1: "HEMANT THAKUR",
+          sup2: "RAKESH BHOIR",
+          nodalCsoKdmc: "VIKRAM GAIKWAD, AMIT BHALERAO",
+          asstNodalSiKdmc: "-",
+          asstNodalSumeet: "NIKHIL ADSUL",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 2,
+        date: "30 Nov 2026",
+        shortDate: "30 Nov",
+        day: "Mon",
+        station: "DOMBIVALI (E)",
+        ward: "F, G, E",
+        road: "MANPADA ROAD",
+        startPoint: "DOMBIVALI STATION",
+        endPoint: "STAR COLONY",
+        side: "BOTH SIDE",
+        km: 3.6,
+        team: "C",
+        manpower: { sumeet: 60, kdmc: 30, total: 90 },
+        tools: { broom: 45, favda: 10, reflector: 90, brush: 20, gloves: 90, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "SHUBHAM DALVI",
+          sup1: "HITESH GAIKWAD",
+          sup2: "-",
+          nodalCsoKdmc: "DILIP BHOIR, VASANT DEGLULKAR",
+          asstNodalSiKdmc: "-",
+          asstNodalSumeet: "SANTOSH WAGHMARE",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 3,
+        date: "01 Dec 2026",
+        shortDate: "01 Dec",
+        day: "Tue",
+        station: "KALYAN (E)",
+        ward: "J",
+        road: "U TYPE ROAD",
+        startPoint: "KATEMANIVALI BRIDGE",
+        endPoint: "TISGAON NAKA",
+        side: "BOTH SIDE",
+        km: 5.0,
+        team: "B",
+        manpower: { sumeet: 60, kdmc: 20, total: 80 },
+        tools: { broom: 40, favda: 10, reflector: 80, brush: 20, gloves: 80, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "BHUSHAN SURYAVVANSHI",
+          sup1: "HEMANT THAKUR",
+          sup2: "RAKESH BHOIR",
+          nodalCsoKdmc: "AMIT BHALERAO",
+          asstNodalSiKdmc: "NITIN PARMAR",
+          asstNodalSumeet: "NIKHIL ADSUL",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 4,
+        date: "01 Dec 2026",
+        shortDate: "01 Dec",
+        day: "Tue",
+        station: "DOMBIVALI",
+        ward: "E",
+        road: "MANPADA ROAD",
+        startPoint: "STAR COLONY",
+        endPoint: "MANPADA CHOWK",
+        side: "BOTH SIDE",
+        km: 3.5,
+        team: "C",
+        manpower: { sumeet: 60, kdmc: 30, total: 90 },
+        tools: { broom: 45, favda: 10, reflector: 90, brush: 20, gloves: 90, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "AJAY PATIL",
+          sup1: "HITESH GAIKWAD",
+          sup2: "-",
+          nodalCsoKdmc: "ROSHAN GUNJAL",
+          asstNodalSiKdmc: "-",
+          asstNodalSumeet: "SAGAR GAIKWAD",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 5,
+        date: "02 Dec 2026",
+        shortDate: "02 Dec",
+        day: "Wed",
+        station: "KALYAN (E)",
+        ward: "D",
+        road: "100FT ROAD",
+        startPoint: "VARTEX HOSPITAL",
+        endPoint: "ZERE TOP POINT",
+        side: "BOTH SIDE",
+        km: 4.0,
+        team: "B",
+        manpower: { sumeet: 60, kdmc: 20, total: 80 },
+        tools: { broom: 40, favda: 10, reflector: 80, brush: 20, gloves: 80, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "BHUSHAN SURYAVVANSHI",
+          sup1: "HEMANT THAKUR",
+          sup2: "-",
+          nodalCsoKdmc: "VIIKRAM GAIKWAD",
+          asstNodalSiKdmc: "HITESH SOLONKI",
+          asstNodalSumeet: "NIKHIL ADSUL",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 6,
+        date: "02 Dec 2026",
+        shortDate: "02 Dec",
+        day: "Wed",
+        station: "DOMBIVALI (W)",
+        ward: "H",
+        road: "DIN DAYAL ROAD, RETI BANDAR ROAD",
+        startPoint: "DOMBIVALI STATION",
+        endPoint: "MANKOLI BRIDGE",
+        side: "BOTH SIDE",
+        km: 5.0,
+        team: "C",
+        manpower: { sumeet: 60, kdmc: 30, total: 90 },
+        tools: { broom: 45, favda: 10, reflector: 90, brush: 20, gloves: 90, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "CHETAN DESAIKAR",
+          sup1: "DNYANESHWAR MOHITE",
+          sup2: "-",
+          nodalCsoKdmc: "ANIKET DHOTRE",
+          asstNodalSiKdmc: "NAVNATH LANDGE",
+          asstNodalSumeet: "SANTOSH WAGHMARE",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 7,
+        date: "03 Dec 2026",
+        shortDate: "03 Dec",
+        day: "Thu",
+        station: "KALYAN (E)",
+        ward: "I",
+        road: "MALANGGAD ROAD",
+        startPoint: "NETIVALI NAKA",
+        endPoint: "NANDIVALI KAMANI",
+        side: "BOTH SIDE",
+        km: 4.0,
+        team: "B",
+        manpower: { sumeet: 60, kdmc: 20, total: 80 },
+        tools: { broom: 40, favda: 10, reflector: 80, brush: 20, gloves: 80, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "PRATHAM PATIL",
+          sup1: "MANISH MADHVI",
+          sup2: "ARJUN RATHORD",
+          nodalCsoKdmc: "ROHIDAS PATIL",
+          asstNodalSiKdmc: "DEEPAK WAGHMARE",
+          asstNodalSumeet: "SAGAR GAIKWAD",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 8,
+        date: "03 Dec 2026",
+        shortDate: "03 Dec",
+        day: "Thu",
+        station: "KALYAN (E)",
+        ward: "J",
+        road: "90FT ROAD",
+        startPoint: "PATRI POOL",
+        endPoint: "MHASHOBA CHOWK",
+        side: "BOTH SIDE",
+        km: 4.6,
+        team: "C",
+        manpower: { sumeet: 60, kdmc: 30, total: 90 },
+        tools: { broom: 45, favda: 10, reflector: 90, brush: 20, gloves: 90, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "BHUSHAN SURYAVVANSHI",
+          sup1: "HEMANT THAKUR",
+          sup2: "RAKESH BHOIR",
+          nodalCsoKdmc: "DILIP BHOIR",
+          asstNodalSiKdmc: "-",
+          asstNodalSumeet: "SANTOSH WAGHMARE",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 9,
+        date: "04 Dec 2026",
+        shortDate: "04 Dec",
+        day: "Fri",
+        station: "KALYAN (E)",
+        ward: "I",
+        road: "MALANGGAD ROAD",
+        startPoint: "NANDIVALI KAMANI",
+        endPoint: "O SHETH CHAI",
+        side: "BOTH SIDE",
+        km: 7.0,
+        team: "B",
+        manpower: { sumeet: 60, kdmc: 20, total: 80 },
+        tools: { broom: 40, favda: 10, reflector: 80, brush: 20, gloves: 80, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "BHUSHAN SURYAVVANSHI",
+          sup1: "HEMANT THAKUR",
+          sup2: "ARJUN RATHORD",
+          nodalCsoKdmc: "JITENDRA YADAV",
+          asstNodalSiKdmc: "ROHIT GHENGAT",
+          asstNodalSumeet: "SAGAR GAIKWAD",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 10,
+        date: "05 Dec 2026",
+        shortDate: "05 Dec",
+        day: "Sat",
+        station: "KALYAN (E)",
+        ward: "J, D, I, E",
+        road: "KALYAN SHIL ROAD",
+        startPoint: "PATRI POOL",
+        endPoint: "REGENCY ANANTAM",
+        side: "BOTH SIDE",
+        km: 6.4,
+        team: "B, C",
+        manpower: { sumeet: 120, kdmc: 50, total: 170 },
+        tools: { broom: 85, favda: 20, reflector: 170, brush: 40, gloves: 170, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "PRATHAM PATIL",
+          sup1: "MANISH MADHVI",
+          sup2: "ARJUN RATHORD",
+          nodalCsoKdmc: "ROHIDAS PATIL, AMIT BHALERAO",
+          asstNodalSiKdmc: "-",
+          asstNodalSumeet: "SAGAR GAIKWAD",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 11,
+        date: "06 Dec 2026",
+        shortDate: "06 Dec",
+        day: "Sun",
+        station: "DOMBIVALI (E)",
+        ward: "J, D, I, E",
+        road: "KALYAN SHIL ROAD",
+        startPoint: "REGENCY ANANTAM",
+        endPoint: "UMBARLI KAMANI",
+        side: "BOTH SIDE",
+        km: 6.4,
+        team: "B, C",
+        manpower: { sumeet: 120, kdmc: 50, total: 170 },
+        tools: { broom: 85, favda: 20, reflector: 170, brush: 40, gloves: 170, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "PRATHAM PATIL",
+          sup1: "MANISH MADHVI",
+          sup2: "ARJUN RATHORD",
+          nodalCsoKdmc: "ROSHAN GUNJAL",
+          asstNodalSiKdmc: "SHASHANK BAMEN",
+          asstNodalSumeet: "SAGAR GAIKWAD",
+          ehs: "SACHIN PANDARKAR"
+        }
+      },
+      {
+        sr: 12,
+        date: "07 Dec 2026",
+        shortDate: "07 Dec",
+        day: "Mon",
+        station: "DOMBIVALI (E)",
+        ward: "J, D, I, E",
+        road: "KALYAN SHIL ROAD",
+        startPoint: "UMBARLI KAMANI",
+        endPoint: "XPERIA MALL",
+        side: "BOTH SIDE",
+        km: 6.2,
+        team: "B, C",
+        manpower: { sumeet: 120, kdmc: 50, total: 170 },
+        tools: { broom: 85, favda: 20, reflector: 170, brush: 40, gloves: 170, goni: 50, rake: 10, sickle: 1, megaPhone: 1 },
+        machinery: { jcb: 1, tipper: 1, ms: 1, binWasher: 1, openTipper: 2, isuzu: 1 },
+        officers: {
+          attSup: "AJAY PATIL",
+          sup1: "SAILESH MHATRE",
+          sup2: "ARJUN RATHORD",
+          nodalCsoKdmc: "ROSHAN GUNJAL",
+          asstNodalSiKdmc: "SHASHANK BAMEN",
+          asstNodalSumeet: "SAGAR GAIKWAD",
+          ehs: "SACHIN PANDARKAR"
+        }
+      }
+    ];
+
+    const UNIQUE_DATES = [
+      { date: "30 Nov 2026", short: "30 Nov", day: "Mon", dayNum: "Day 1" },
+      { date: "01 Dec 2026", short: "01 Dec", day: "Tue", dayNum: "Day 2" },
+      { date: "02 Dec 2026", short: "02 Dec", day: "Wed", dayNum: "Day 3" },
+      { date: "03 Dec 2026", short: "03 Dec", day: "Thu", dayNum: "Day 4" },
+      { date: "04 Dec 2026", short: "04 Dec", day: "Fri", dayNum: "Day 5" },
+      { date: "05 Dec 2026", short: "05 Dec", day: "Sat", dayNum: "Day 6" },
+      { date: "06 Dec 2026", short: "06 Dec", day: "Sun", dayNum: "Day 7" },
+      { date: "07 Dec 2026", short: "07 Dec", day: "Mon", dayNum: "Day 8" }
+    ];
+
+    let selectedDateFilter = "30 Nov 2026";
+
+    // Toast Notification Helper
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      const text = document.getElementById("toast-message");
+      text.textContent = msg;
+      box.classList.remove("hidden", "translate-y-4", "opacity-0");
+      setTimeout(() => {
+        box.classList.add("translate-y-4", "opacity-0");
+        setTimeout(() => box.classList.add("hidden"), 300);
+      }, 2800);
+    }
+
+    // Animated KPI Counters
+    function animateCounters() {
+      document.querySelectorAll(".counter").forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 900;
+        const startTime = performance.now();
+        function update(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(ease * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(update);
+          else el.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(update);
+      });
+
+      document.querySelectorAll(".counter-decimal").forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const duration = 900;
+        const startTime = performance.now();
+        function update(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          el.textContent = (ease * target).toFixed(1);
+          if (progress < 1) requestAnimationFrame(update);
+          else el.textContent = target.toFixed(1);
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    // Tab Switcher Logic
+    function switchTab(tabName) {
+      const tabs = ["daywise", "matrix", "analytics"];
+      tabs.forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          viewEl.classList.remove("hidden");
+          btnEl.classList.add("bg-blue-900", "text-white", "shadow-md", "shadow-blue-900/20", "font-bold");
+          btnEl.classList.remove("text-slate-600", "hover:text-slate-900", "hover:bg-slate-100", "font-semibold");
+          btnEl.setAttribute("aria-selected", "true");
+        } else {
+          viewEl.classList.add("hidden");
+          btnEl.classList.remove("bg-blue-900", "text-white", "shadow-md", "shadow-blue-900/20", "font-bold");
+          btnEl.classList.add("text-slate-600", "hover:text-slate-900", "hover:bg-slate-100", "font-semibold");
+          btnEl.setAttribute("aria-selected", "false");
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // Render Date Selector Strip for Tab 1
+    function renderDateButtons() {
+      const container = document.getElementById("date-selector-buttons");
+      let html = "";
+
+      UNIQUE_DATES.forEach(d => {
+        const count = DEPLOYMENT_DATA.filter(r => r.date === d.date).length;
+        const isActive = selectedDateFilter === d.date;
+        html += `
+          <button onclick="selectDate('${d.date}')"
+            class="flex-shrink-0 px-3.5 py-2.5 rounded-xl border text-left transition-all ${
+              isActive
+                ? "bg-blue-900 border-blue-900 text-white shadow-md shadow-blue-900/15"
+                : "bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 hover:bg-white"
+            }">
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider ${isActive ? "text-blue-200" : "text-slate-400"}">${d.dayNum}</span>
+              <span class="text-[10px] font-mono px-1.5 rounded ${isActive ? "bg-emerald-400 text-slate-950 font-extrabold" : "bg-slate-200 text-slate-700 font-bold"}">${count}x</span>
+            </div>
+            <div class="text-xs font-extrabold whitespace-nowrap">${d.short} <span class="font-normal opacity-80">(${d.day})</span></div>
+          </button>
+        `;
+      });
+
+      const isAll = selectedDateFilter === "ALL";
+      html += `
+        <button onclick="selectDate('ALL')"
+          class="flex-shrink-0 px-4 py-2.5 rounded-xl border text-left transition-all ${
+            isAll
+              ? "bg-emerald-700 border-emerald-700 text-white shadow-md shadow-emerald-700/20"
+              : "bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 hover:bg-white"
+          }">
+          <div class="text-[10px] font-bold uppercase tracking-wider ${isAll ? "text-emerald-200" : "text-slate-400"}">Complete Plan</div>
+          <div class="text-xs font-extrabold whitespace-nowrap mt-0.5">All 8 Days (12)</div>
+        </button>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function selectDate(dateStr) {
+      selectedDateFilter = dateStr;
+      renderDateButtons();
+      renderDaywiseCards();
+    }
+
+    // Team Badge Styling Helper
+    function getTeamBadgeClass(team) {
+      if (team === "B") return "bg-blue-50 text-blue-800 border-blue-200";
+      if (team === "C") return "bg-indigo-50 text-indigo-800 border-indigo-200";
+      return "bg-amber-50 text-amber-800 border-amber-300";
+    }
+
+    // Render Tab 1: Day-Wise Route Cards with Animated Route Visualizer
+    function renderDaywiseCards() {
+      const container = document.getElementById("daywise-cards-container");
+      const summaryLabel = document.getElementById("selected-day-summary");
+
+      const filtered = selectedDateFilter === "ALL"
+        ? DEPLOYMENT_DATA
+        : DEPLOYMENT_DATA.filter(r => r.date === selectedDateFilter);
+
+      const totalKm = filtered.reduce((sum, r) => sum + r.km, 0).toFixed(1);
+      const totalStaff = filtered.reduce((sum, r) => sum + r.manpower.total, 0);
+
+      if (selectedDateFilter === "ALL") {
+        summaryLabel.textContent = `Showing All 8 Days (${filtered.length} Drives • ${totalKm} KM • ${totalStaff} Shifts)`;
+      } else {
+        const dayInfo = UNIQUE_DATES.find(d => d.date === selectedDateFilter);
+        summaryLabel.textContent = `Showing ${dayInfo.dayNum}: ${selectedDateFilter} (${filtered.length} Drive${filtered.length > 1 ? 's' : ''} • ${totalKm} KM • ${totalStaff} Manpower)`;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const sumeetPct = Math.round((item.manpower.sumeet / item.manpower.total) * 100);
+        const kdmcPct = 100 - sumeetPct;
+
+        return `
+          <article class="glass-card glass-card-hover rounded-2xl overflow-hidden animate-fade-up" style="animation-delay: ${idx * 60}ms">
+            <!-- Top Route Header Bar -->
+            <div class="bg-slate-50 border-b border-slate-200 px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-blue-900 text-white font-mono font-extrabold text-xs flex items-center justify-center shadow-sm">
+                  #${String(item.sr).padStart(2, '0')}
+                </span>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">${item.road}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      ${item.station}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-slate-700 border border-slate-300">
+                      WARD: ${item.ward}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getTeamBadgeClass(item.team)}">
+                      TEAM ${item.team}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-0.5 flex items-center gap-2">
+                    <span class="font-mono font-semibold text-slate-800">${item.date} (${item.day})</span>
+                    <span>•</span>
+                    <span class="text-amber-700 font-bold">${item.side} DEEP CLEANING</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Distance Pill -->
+              <div class="flex items-center gap-3 self-start md:self-center">
+                <div class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-right">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Stretch Length</div>
+                  <div class="text-base font-mono font-extrabold text-amber-700">${item.km.toFixed(1)} KM <span class="text-[10px] font-semibold text-amber-700/80">(${item.side})</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ANIMATED ROUTE VISUALIZER -->
+            <div class="px-5 py-6 bg-gradient-to-r from-slate-100/70 via-blue-50/40 to-slate-100/70 border-b border-slate-200">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">
+                <span class="flex items-center gap-1.5 text-emerald-700">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+                  Deployment Origin
+                </span>
+                <span class="font-mono text-xs text-slate-700 bg-white px-3 py-0.5 rounded-full border border-slate-300 shadow-xs">
+                  LIVE SWEEPING CORRIDOR • ${item.km.toFixed(1)} KM (${item.side})
+                </span>
+                <span class="flex items-center gap-1.5 text-rose-700">
+                  Destination Terminal
+                  <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+
+              <!-- Route Track Graphics -->
+              <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 py-2">
+                <!-- Start Point Node -->
+                <div class="z-10 flex items-center gap-3 bg-white border-2 border-emerald-500/50 rounded-xl px-3.5 py-2.5 shadow-sm sm:max-w-[240px]">
+                  <div class="relative flex-shrink-0 w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-700">
+                    <span class="animate-ping absolute inline-flex h-6 w-6 rounded-full bg-emerald-400 opacity-40"></span>
+                    <i data-lucide="map-pin" class="w-4 h-4 relative"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase text-emerald-700">Start Point</div>
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate" title="${item.startPoint}">${item.startPoint}</div>
+                  </div>
+                </div>
+
+                <!-- Animated SVG Road & Moving Sweeping Truck -->
+                <div class="relative flex-1 h-14 flex items-center justify-center my-1 sm:my-0 px-2">
+                  <!-- SVG Dashed Highway -->
+                  <svg class="w-full h-10 overflow-visible" preserveAspectRatio="none">
+                    <!-- Outer Road Asphalt -->
+                    <line x1="0" y1="20" x2="100%" y2="20" stroke="#334155" stroke-width="14" stroke-linecap="round" />
+                    <!-- Inner Emerald Highlight -->
+                    <line x1="0" y1="20" x2="100%" y2="20" stroke="#059669" stroke-width="6" stroke-opacity="0.35" stroke-linecap="round" />
+                    <!-- Animated Center Lane Dashes -->
+                    <line x1="0" y1="20" x2="100%" y2="20" stroke="#ffffff" stroke-width="2.5" class="animate-road-dash" />
+                  </svg>
+
+                  <!-- Moving Sweeper Vehicle Badge -->
+                  <div class="animate-sweeper-move absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                    <div class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 shadow-md shadow-amber-600/30 flex items-center gap-1 border border-amber-300">
+                      <i data-lucide="truck" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+                      <span class="text-[9px] font-mono font-extrabold tracking-tight">SWEEP</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- End Point Node -->
+                <div class="z-10 flex items-center gap-3 bg-white border-2 border-rose-500/50 rounded-xl px-3.5 py-2.5 shadow-sm sm:max-w-[240px]">
+                  <div class="flex-shrink-0 w-8 h-8 rounded-full bg-rose-50 flex items-center justify-center text-rose-700">
+                    <i data-lucide="flag" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase text-rose-700">End Point</div>
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate" title="${item.endPoint}">${item.endPoint}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Operational Breakdown Grid: Manpower, Machinery, Tools & Officers -->
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 bg-white">
+              
+              <!-- Left Column (5 cols): Manpower & Heavy Machinery -->
+              <div class="lg:col-span-5 space-y-4">
+                <!-- Manpower Ratio Card -->
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                      <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-600"></i>
+                      Manpower Deployment
+                    </span>
+                    <span class="text-sm font-mono font-extrabold text-slate-900">Total: ${item.manpower.total}</span>
+                  </div>
+                  <!-- Progress Bar -->
+                  <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden flex mb-2.5">
+                    <div style="width: ${sumeetPct}%" class="bg-emerald-600 h-full" title="Sumeet Staff: ${item.manpower.sumeet}"></div>
+                    <div style="width: ${kdmcPct}%" class="bg-blue-700 h-full" title="KDMC Staff: ${item.manpower.kdmc}"></div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+                      <span class="text-emerald-800 font-semibold">Sumeet Staff</span>
+                      <span class="font-mono font-extrabold text-emerald-950">${item.manpower.sumeet}</span>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+                      <span class="text-blue-800 font-semibold">KDMC Staff</span>
+                      <span class="font-mono font-extrabold text-blue-950">${item.manpower.kdmc}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vehicles & Heavy Machinery -->
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 mb-2.5">
+                    <i data-lucide="truck" class="w-3.5 h-3.5 text-blue-700"></i>
+                    Vehicles & Heavy Machinery (7 Units)
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-[11px]">
+                    <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-between shadow-2xs">
+                      <span class="text-slate-600 font-medium">JCB</span>
+                      <span class="font-mono font-bold text-blue-800 bg-blue-50 border border-blue-200 px-1.5 rounded">${item.machinery.jcb}</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-between shadow-2xs">
+                      <span class="text-slate-600 font-medium">Tipper</span>
+                      <span class="font-mono font-bold text-blue-800 bg-blue-50 border border-blue-200 px-1.5 rounded">${item.machinery.tipper}</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-between shadow-2xs">
+                      <span class="text-slate-600 font-medium">MS</span>
+                      <span class="font-mono font-bold text-blue-800 bg-blue-50 border border-blue-200 px-1.5 rounded">${item.machinery.ms}</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-between shadow-2xs">
+                      <span class="text-slate-600 font-medium">Bin Washer</span>
+                      <span class="font-mono font-bold text-blue-800 bg-blue-50 border border-blue-200 px-1.5 rounded">${item.machinery.binWasher}</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-between shadow-2xs">
+                      <span class="text-slate-600 font-medium">Open Tipper</span>
+                      <span class="font-mono font-bold text-blue-800 bg-blue-50 border border-blue-200 px-1.5 rounded">${item.machinery.openTipper}</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-between shadow-2xs">
+                      <span class="text-slate-600 font-medium">Isuzu</span>
+                      <span class="font-mono font-bold text-blue-800 bg-blue-50 border border-blue-200 px-1.5 rounded">${item.machinery.isuzu}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Middle Column (3 cols): Tools & Safety PPE -->
+              <div class="lg:col-span-3 rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 mb-2.5">
+                  <i data-lucide="wrench" class="w-3.5 h-3.5 text-amber-600"></i>
+                  Tools & Safety PPE
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-1 gap-1.5 text-xs">
+                  <div class="flex items-center justify-between py-1 px-2.5 rounded bg-white border border-slate-200/80">
+                    <span class="text-slate-600">Broom</span>
+                    <span class="font-mono font-bold text-slate-900">${item.tools.broom}</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1 px-2.5 rounded bg-white border border-slate-200/80">
+                    <span class="text-slate-600">Favda</span>
+                    <span class="font-mono font-bold text-slate-900">${item.tools.favda}</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1 px-2.5 rounded bg-white border border-slate-200/80">
+                    <span class="text-slate-600">Reflector Jackets</span>
+                    <span class="font-mono font-bold text-emerald-700">${item.tools.reflector}</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1 px-2.5 rounded bg-white border border-slate-200/80">
+                    <span class="text-slate-600">Brush</span>
+                    <span class="font-mono font-bold text-slate-900">${item.tools.brush}</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1 px-2.5 rounded bg-white border border-slate-200/80">
+                    <span class="text-slate-600">Gloves</span>
+                    <span class="font-mono font-bold text-emerald-700">${item.tools.gloves}</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1 px-2.5 rounded bg-white border border-slate-200/80">
+                    <span class="text-slate-600">Goni / Rake</span>
+                    <span class="font-mono font-bold text-slate-900">${item.tools.goni} / ${item.tools.rake}</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1 px-2.5 rounded bg-white border border-slate-200/80">
+                    <span class="text-slate-600">Sickle / Mega Phone</span>
+                    <span class="font-mono font-bold text-slate-900">${item.tools.sickle} / ${item.tools.megaPhone}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column (4 cols): Command & Supervision Roster -->
+              <div class="lg:col-span-4 rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 mb-2.5">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    Command & Supervision Roster
+                  </div>
+                  <div class="space-y-2 text-xs">
+                    <div class="p-2 rounded-lg bg-blue-50 border border-blue-200">
+                      <div class="text-[10px] font-bold uppercase text-blue-800">Nodal Officer (CSO) — KDMC</div>
+                      <div class="font-extrabold text-slate-900 mt-0.5">${item.officers.nodalCsoKdmc}</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <div class="p-2 rounded-lg bg-white border border-slate-200">
+                        <div class="text-[10px] font-medium text-slate-500">Asst. Nodal (SI) KDMC</div>
+                        <div class="font-bold text-slate-800 mt-0.5">${item.officers.asstNodalSiKdmc}</div>
+                      </div>
+                      <div class="p-2 rounded-lg bg-white border border-slate-200">
+                        <div class="text-[10px] font-medium text-slate-500">Asst. Nodal Sumeet</div>
+                        <div class="font-bold text-emerald-700 mt-0.5">${item.officers.asstNodalSumeet}</div>
+                      </div>
+                    </div>
+
+                    <div class="p-2.5 rounded-lg bg-white border border-slate-200 space-y-1">
+                      <div class="flex justify-between">
+                        <span class="text-slate-500">Attendance Sup:</span>
+                        <span class="font-bold text-slate-900">${item.officers.attSup}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-slate-500">Supervisor 1:</span>
+                        <span class="font-semibold text-slate-800">${item.officers.sup1}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-slate-500">Supervisor 2:</span>
+                        <span class="font-semibold text-slate-800">${item.officers.sup2}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- EHS Officer Footer -->
+                <div class="mt-2.5 pt-2 border-t border-slate-200 flex items-center justify-between text-[11px]">
+                  <span class="text-slate-600 font-medium flex items-center gap-1">
+                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-600"></i>
+                    EHS Officer:
+                  </span>
+                  <span class="font-mono font-extrabold text-slate-900">${item.officers.ehs}</span>
+                </div>
+              </div>
+
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    // Render Tab 2: Master Schedule Table
+    function renderMatrixTable() {
+      const searchVal = document.getElementById("matrix-search").value.toLowerCase().trim();
+      const stationVal = document.getElementById("matrix-station-filter").value;
+      const wardVal = document.getElementById("matrix-ward-filter").value;
+      const teamVal = document.getElementById("matrix-team-filter").value;
+
+      const filtered = DEPLOYMENT_DATA.filter(row => {
+        const matchStation = stationVal === "ALL" || row.station === stationVal;
+        const matchWard = wardVal === "ALL" || row.ward.split(",").map(w => w.trim()).includes(wardVal);
+        const matchTeam = teamVal === "ALL" || row.team === teamVal;
+        const searchBlob = `${row.road} ${row.startPoint} ${row.endPoint} ${row.station} ${row.ward} ${row.date} ${row.officers.nodalCsoKdmc} ${row.officers.asstNodalSumeet} ${row.officers.attSup} ${row.officers.sup1}`.toLowerCase();
+        const matchSearch = !searchVal || searchBlob.includes(searchVal);
+        return matchStation && matchWard && matchTeam && matchSearch;
+      });
+
+      const tbody = document.getElementById("matrix-table-body");
+      const tfoot = document.getElementById("matrix-table-foot");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-8 text-center text-slate-500 font-medium">
+              No operational drives match your active filter criteria.
+            </td>
+          </tr>
+        `;
+        tfoot.innerHTML = "";
+        return;
+      }
+
+      let sumKm = 0, sumSumeet = 0, sumKdmc = 0, sumTotal = 0;
+
+      tbody.innerHTML = filtered.map(r => {
+        sumKm += r.km;
+        sumSumeet += r.manpower.sumeet;
+        sumKdmc += r.manpower.kdmc;
+        sumTotal += r.manpower.total;
+
+        return `
+          <tr class="hover:bg-blue-50/40 transition-colors">
+            <td class="py-3 px-3 font-mono font-extrabold text-blue-900">#${String(r.sr).padStart(2, '0')}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <div class="font-bold text-slate-900">${r.shortDate} 2026</div>
+              <div class="text-[11px] text-slate-500">${r.day}</div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-[11px] font-bold text-slate-800">
+                ${r.station}
+              </span>
+            </td>
+            <td class="py-3 px-3 font-extrabold text-slate-800 whitespace-nowrap">${r.ward}</td>
+            <td class="py-3 px-3">
+              <div class="font-extrabold text-slate-900">${r.road}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5 flex items-center gap-1.5 font-medium">
+                <span class="text-emerald-700 font-semibold">${r.startPoint}</span>
+                <span class="text-slate-400">→</span>
+                <span class="text-rose-700 font-semibold">${r.endPoint}</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-right font-mono font-extrabold text-amber-700 whitespace-nowrap">${r.km.toFixed(1)} KM</td>
+            <td class="py-3 px-3 text-center whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${getTeamBadgeClass(r.team)}">
+                ${r.team}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-center whitespace-nowrap font-mono">
+              <span class="text-emerald-700 font-bold">${r.manpower.sumeet}</span> /
+              <span class="text-blue-800 font-bold">${r.manpower.kdmc}</span> /
+              <span class="font-extrabold text-slate-900">${r.manpower.total}</span>
+            </td>
+            <td class="py-3 px-3 text-[11px]">
+              <div><span class="text-slate-500">KDMC CSO:</span> <span class="text-slate-900 font-bold">${r.officers.nodalCsoKdmc}</span></div>
+              <div class="mt-0.5"><span class="text-slate-500">Sumeet:</span> <span class="text-emerald-700 font-bold">${r.officers.asstNodalSumeet}</span></div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="5" class="py-3 px-3 text-right uppercase tracking-wider text-slate-600">
+            Filtered Totals (${filtered.length} Drives):
+          </td>
+          <td class="py-3 px-3 text-right font-mono text-amber-700 font-extrabold">${sumKm.toFixed(1)} KM</td>
+          <td class="py-3 px-3 text-center text-slate-400">—</td>
+          <td class="py-3 px-3 text-center font-mono">
+            <span class="text-emerald-700">${sumSumeet}</span> /
+            <span class="text-blue-800">${sumKdmc}</span> /
+            <span class="text-slate-900">${sumTotal}</span>
+          </td>
+          <td class="py-3 px-3 text-slate-600 font-medium">100% Both Sides Coverage</td>
+        </tr>
+      `;
+    }
+
+    // Render Tab 3: Analytics & Consolidated Resource Breakdown
+    function renderAnalytics() {
+      const manpowerContainer = document.getElementById("chart-manpower-bars");
+      const kmContainer = document.getElementById("chart-km-bars");
+
+      const dailyAgg = UNIQUE_DATES.map(d => {
+        const rows = DEPLOYMENT_DATA.filter(r => r.date === d.date);
+        return {
+          ...d,
+          sumeet: rows.reduce((s, r) => s + r.manpower.sumeet, 0),
+          kdmc: rows.reduce((s, r) => s + r.manpower.kdmc, 0),
+          total: rows.reduce((s, r) => s + r.manpower.total, 0),
+          km: rows.reduce((s, r) => s + r.km, 0),
+          drives: rows.length
+        };
+      });
+
+      const maxStaff = Math.max(...dailyAgg.map(d => d.total));
+      const maxKm = Math.max(...dailyAgg.map(d => d.km));
+
+      manpowerContainer.innerHTML = dailyAgg.map(d => {
+        const sumeetW = (d.sumeet / maxStaff) * 100;
+        const kdmcW = (d.kdmc / maxStaff) * 100;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-bold text-slate-800">${d.short} <span class="text-slate-500 font-normal">(${d.day} • ${d.drives} Drive${d.drives > 1 ? 's' : ''})</span></span>
+              <span class="font-mono text-xs">
+                <span class="text-emerald-700 font-bold">${d.sumeet}</span> + <span class="text-blue-800 font-bold">${d.kdmc}</span> = <strong class="text-slate-900">${d.total}</strong>
+              </span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden flex p-0.5">
+              <div style="width: ${sumeetW}%" class="bg-emerald-600 h-full rounded-l-full transition-all duration-700"></div>
+              <div style="width: ${kdmcW}%" class="bg-blue-700 h-full rounded-r-full transition-all duration-700"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      kmContainer.innerHTML = dailyAgg.map(d => {
+        const kmW = (d.km / maxKm) * 100;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-bold text-slate-800">${d.short} <span class="text-slate-500 font-normal">(${d.dayNum})</span></span>
+              <span class="font-mono font-extrabold text-amber-700">${d.km.toFixed(1)} KM</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden p-0.5">
+              <div style="width: ${kmW}%" class="bg-gradient-to-r from-amber-500 to-emerald-600 h-full rounded-full transition-all duration-700"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Consolidated Machinery Grid
+      const machineryList = [
+        { name: "JCB Excavator", perDrive: 1, total: 12, icon: "hammer" },
+        { name: "Tipper Truck", perDrive: 1, total: 12, icon: "truck" },
+        { name: "Mech. Sweeper (MS)", perDrive: 1, total: 12, icon: "sparkles" },
+        { name: "Bin Washer", perDrive: 1, total: 12, icon: "droplets" },
+        { name: "Open Tipper", perDrive: 2, total: 24, icon: "package-open" },
+        { name: "Isuzu Compactor", perDrive: 1, total: 12, icon: "container" }
+      ];
+
+      document.getElementById("consolidated-machinery-grid").innerHTML = machineryList.map(m => `
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700">
+              <i data-lucide="${m.icon}" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-mono font-semibold text-slate-500">${m.perDrive}/Drive</span>
+          </div>
+          <div class="text-xs font-bold text-slate-900">${m.name}</div>
+          <div class="text-sm font-mono font-extrabold text-blue-800 mt-0.5">${m.total} Shifts</div>
+        </div>
+      `).join("");
+
+      // Aggregate Tools across all 12 drives
+      const toolTotals = DEPLOYMENT_DATA.reduce((acc, r) => {
+        Object.keys(r.tools).forEach(k => {
+          acc[k] = (acc[k] || 0) + r.tools[k];
+        });
+        return acc;
+      }, {});
+
+      const toolCards = [
+        { label: "Reflector Jackets", val: toolTotals.reflector, color: "text-emerald-700" },
+        { label: "Safety Gloves", val: toolTotals.gloves, color: "text-emerald-700" },
+        { label: "Brooms", val: toolTotals.broom, color: "text-slate-900" },
+        { label: "Goni Sacks", val: toolTotals.goni, color: "text-amber-700" },
+        { label: "Brushes", val: toolTotals.brush, color: "text-slate-900" },
+        { label: "Favda (Spades)", val: toolTotals.favda, color: "text-slate-900" },
+        { label: "Rakes", val: toolTotals.rake, color: "text-slate-900" },
+        { label: "Sickles", val: toolTotals.sickle, color: "text-slate-700" },
+        { label: "Mega Phones", val: toolTotals.megaPhone, color: "text-blue-800" }
+      ];
+
+      document.getElementById("consolidated-tools-grid").innerHTML = toolCards.map(t => `
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
+          <div class="text-lg font-mono font-extrabold ${t.color}">${t.val.toLocaleString()}</div>
+          <div class="text-[11px] font-medium text-slate-600 mt-0.5 leading-tight">${t.label}</div>
+        </div>
+      `).join("");
+    }
+
+    // Export CSV File
+    function exportCSV() {
+      const headers = [
+        "SR", "Date", "Day", "Station", "Ward", "Road Name", "Start Point", "End Point",
+        "Side", "KM", "Team", "Sumeet Staff", "KDMC Staff", "Total Manpower",
+        "Attendance Supervisor", "Supervisor 1", "Supervisor 2",
+        "Nodal Officer (CSO) KDMC", "Asst Nodal (SI) KDMC", "Asst Nodal Sumeet", "EHS Officer"
+      ];
+
+      const rows = DEPLOYMENT_DATA.map(r => [
+        r.sr, r.date, r.day, r.station, `"${r.ward}"`, `"${r.road}"`, `"${r.startPoint}"`, `"${r.endPoint}"`,
+        r.side, r.km, `"${r.team}"`, r.manpower.sumeet, r.manpower.kdmc, r.manpower.total,
+        `"${r.officers.attSup}"`, `"${r.officers.sup1}"`, `"${r.officers.sup2}"`,
+        `"${r.officers.nodalCsoKdmc}"`, `"${r.officers.asstNodalSiKdmc}"`, `"${r.officers.asstNodalSumeet}"`, `"${r.officers.ehs}"`
+      ]);
+
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "KDMC_Sumeet_Deep_Cleaning_Plan_30Nov_07Dec_2026.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Operational Plan exported as CSV!");
+    }
+
+    // Initialize Dashboard
+    window.addEventListener("DOMContentLoaded", () => {
+      animateCounters();
+      renderDateButtons();
+      renderDaywiseCards();
+      renderMatrixTable();
+      renderAnalytics();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
